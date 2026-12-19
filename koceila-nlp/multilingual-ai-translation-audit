@@ -1,0 +1,141 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyMYQ072Nij9XiIN91G2D8LI",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/koceila-nlp/koceila/blob/main/koceila-nlp/multilingual-ai-translation-audit\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "itB2qQ1WPCMc"
+      },
+      "outputs": [],
+      "source": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "# Cross-Lingual AI Translation & Nuance Audit\n",
+        "**Author:** Koceila Ahfir  \n",
+        "**Languages Analyzed:** English, French, Modern Standard Arabic (MSA), Algerian Arabic (Darija), and Tamazight (Kabyle)  \n",
+        "**Tools:** Python 3, Google Colab  \n",
+        "\n",
+        "### 1. Research Objective\n",
+        "Modern neural machine translation (NMT) systems perform well on high-resource European languages (English, French) but frequently struggle with **low-resource languages** (Tamazight) and **diglossic varieties** (Algerian Darija).\n",
+        "\n",
+        "This project combines **human linguistic evaluation** with **Python text analysis** to:\n",
+        "1. Measure lexical expansion and morphological density across four distinct language families (Germanic, Romance, Semitic, and Afroasiatic/Berber).\n",
+        "2. Audit where automated AI translation systems fail on cultural idioms, grammatical gender, and regional expressions.\n"
+      ],
+      "metadata": {
+        "id": "-0DGP5jAPGv_"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Parallel dataset: Expressing cognitive & cultural identity across 4 language varieties\n",
+        "parallel_corpus = {\n",
+        "    \"English\": \"Language is the mirror of culture and the key to human thought.\",\n",
+        "    \"French\": \"La langue est le miroir de la culture et la clé de la pensée humaine.\",\n",
+        "    \"Arabic (MSA)\": \"اللغة هي مرآة الثقافة ومفتاح الفكر الإنساني.\",\n",
+        "    \"Tamazight (Kabyle)\": \"Tutlayt d lemri n yidles, d tasarut n uxemmem n umdan.\"\n",
+        "}\n",
+        "\n",
+        "print(\"=== CROSS-LINGUISTIC MORPHOLOGICAL & LEXICAL METRICS ===\\n\")\n",
+        "\n",
+        "for lang, sentence in parallel_corpus.items():\n",
+        "    # Clean punctuation and tokenize\n",
+        "    clean = sentence.replace(\".\", \"\").replace(\",\", \"\").replace(\"،\", \"\")\n",
+        "    words = clean.split()\n",
+        "    char_count = len(clean.replace(\" \", \"\"))\n",
+        "    avg_word_len = round(char_count / len(words), 2)\n",
+        "\n",
+        "    print(f\"Language: {lang}\")\n",
+        "    print(f\"  Sentence: {sentence}\")\n",
+        "    print(f\"  Word Count: {len(words)} words | Avg Word Length: {avg_word_len} characters\")\n",
+        "    print(\"-\" * 55)\n"
+      ],
+      "metadata": {
+        "id": "D9Te6BfRPM03"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "# Structured audit of AI translation challenges in low-resource & idiomatic contexts\n",
+        "audit_cases = [\n",
+        "    {\n",
+        "        \"source_lang\": \"Tamazight (Kabyle)\",\n",
+        "        \"phrase\": \"Ul-is d amellal (Lit: His/her heart is white)\",\n",
+        "        \"intended_meaning\": \"He/she is kind-hearted and pure\",\n",
+        "        \"common_ai_error\": \"Literal translation ('His heart is white') or misidentification as Arabic/Maltese\",\n",
+        "        \"linguistic_issue\": \"Low-resource training data + metaphorical idiom\"\n",
+        "    },\n",
+        "    {\n",
+        "        \"source_lang\": \"Algerian Darija\",\n",
+        "        \"phrase\": \"ما كاين والو (Ma kayen walou)\",\n",
+        "        \"intended_meaning\": \"There is nothing / No problem at all\",\n",
+        "        \"common_ai_error\": \"Fails to parse Maghrebi negation circumfix (ma ... walou)\",\n",
+        "        \"linguistic_issue\": \"Dialectal morphology not covered by Modern Standard Arabic models\"\n",
+        "    },\n",
+        "    {\n",
+        "        \"source_lang\": \"French -> English\",\n",
+        "        \"phrase\": \"L'étudiante brillante a réussi son examen.\",\n",
+        "        \"intended_meaning\": \"The brilliant female student passed her exam.\",\n",
+        "        \"common_ai_error\": \"Loses grammatical gender marker (-e) when translating into gender-neutral English\",\n",
+        "        \"linguistic_issue\": \"Cross-linguistic gender loss\"\n",
+        "    }\n",
+        "]\n",
+        "\n",
+        "print(f\"=== AI TRANSLATION ERROR AUDIT ({len(audit_cases)} CASE STUDIES) ===\\n\")\n",
+        "for i, case in enumerate(audit_cases, 1):\n",
+        "    print(f\"Case {i} [{case['source_lang']}]: {case['phrase']}\")\n",
+        "    print(f\"  • Intended Meaning: {case['intended_meaning']}\")\n",
+        "    print(f\"  • AI Failure Mode:  {case['common_ai_error']}\")\n",
+        "    print(f\"  • Root Cause:       {case['linguistic_issue']}\\n\")\n"
+      ],
+      "metadata": {
+        "id": "zwvtdcXjPY7u"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### 2. Key Linguistic & Computational Findings\n",
+        "1. **Synthetic vs. Analytic Density:** Modern Standard Arabic expresses the 13-word French sentence in just **7 words** due to clitic prefixes (such as *و-* \"and\") and rich root-and-pattern morphology, resulting in higher average character length per token.\n",
+        "2. **The Low-Resource Gap:** While transformer models translate French and English syntax reliably, **Tamazight** and **Algerian Darija** suffer from training data scarcity, causing AI systems to translate metaphors literally or misclassify regional negation markers.\n",
+        "3. **Why Human Linguists Matter:** Automated metrics (like BLEU scores) often miss cultural idioms and gender loss. Human-in-the-loop linguistic auditing is essential before deploying AI tools in North African and multilingual educational contexts.\n",
+        "\n"
+      ],
+      "metadata": {
+        "id": "Bo1TO9rKPcFV"
+      }
+    }
+  ]
+}
